@@ -4,10 +4,10 @@ import{ActivityIndicator,Image,Linking,Modal,Pressable,StyleSheet,Switch,Text,Te
 import type{Session}from'@supabase/supabase-js';
 import{AppData,Cat,Lang,SocialSettings}from'../model';
 import{colors as C,radius}from'../theme';
-import{blockCommunityProfile,listCommunity,listNearbyOwners,listReceivedNotes,loadCloudBackup,saveCloudBackup,sendCommunityNote,sendReaction,syncCommunityProfile,unblockCommunityProfile,CommunityProfile}from'../services/cloudSync';
-import{signInWithGoogle}from'../services/auth';
-import{supabase,cloudConfigured}from'../services/supabase';
-import{coarseRegionCode,findPlacesByArea,findPlacesNearby,getAllowedCurrentLocation,Place,Point}from'../services/location';
+import{blockCommunityProfile,listCommunity,listNearbyOwners,listReceivedNotes,loadCloudBackup,saveCloudBackup,sendCommunityNote,sendReaction,syncCommunityProfile,unblockCommunityProfile,CommunityProfile}from'../lib/cloudSync';
+import{signInWithGoogle}from'../lib/auth';
+import{supabase,cloudConfigured}from'../lib/supabase';
+import{coarseRegionCode,findPlacesByArea,findPlacesNearby,getAllowedCurrentLocation,Place,Point}from'../lib/location';
 
 type Copy=Record<string,string>;
 type Props={data:AppData;cat:Cat;lang:Lang;copy:Copy;onSocialChange:(value:SocialSettings)=>void;onRestore:(value:AppData)=>void};
